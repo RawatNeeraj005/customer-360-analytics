@@ -122,6 +122,52 @@ python python/churn_model.py --csv path/to/<kaggle-file>.csv
 - **Tableau:** connect to the same CSVs (or `customer360.db` via an ODBC driver), create the fields in
   [tableau/calculated_fields.md](tableau/calculated_fields.md), build the dashboards and the Story in [TableauStory.md](TableauStory.md).
 
+### Dashboard mockups
+
+These PNGs are design mockups, not Power BI and Tableau screenshots. They follow the page layouts in the dashboard design doc and every number on them is computed from the synthetic sample by `screenshots/mockups/generate_mockups.py`, which runs the SQL layer in `sql/01..05` (run in an in-memory SQLite database) plus the scores written by `python/churn_model.py`. The canvas is deliberately neutral (no product UI, logos or fonts) and each image carries a "Design mockup - synthetic sample data" footer. Charts follow a shared standard: one value axis per chart, so dual-axis visuals in the design doc are drawn as stacked single-axis panels, and pie tiles as segmented bars.
+
+```bash
+pip install -r python/requirements.txt matplotlib
+python python/churn_model.py                 # writes data/output/churn_scores.csv (needed once)
+python screenshots/mockups/generate_mockups.py   # writes screenshots/mockups/*.png (3200 x 1800, 16:9)
+```
+
+**Power BI page 1 - Executive Overview**
+
+![Power BI page 1 - Executive Overview - design mockup](screenshots/mockups/pbi_mock_01_executive_overview.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 2 - Risk & Retention Targeting**
+
+![Power BI page 2 - Risk & Retention Targeting - design mockup](screenshots/mockups/pbi_mock_02_risk_targeting.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 3 - Revenue & Lifetime Value (Save Rate 20%)**
+
+![Power BI page 3 - Revenue & Lifetime Value (Save Rate 20%) - design mockup](screenshots/mockups/pbi_mock_03_revenue_clv_scenario.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Tableau Story point 2 - contract**
+
+![Tableau Story point 2 - contract - design mockup](screenshots/mockups/tableau_mock_story_point_2_contract.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Tableau Story point 5 - risk back-test**
+
+![Tableau Story point 5 - risk back-test - design mockup](screenshots/mockups/tableau_mock_story_point_5_risk_backtest.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Tableau Story point 6 - risk x value**
+
+![Tableau Story point 6 - risk x value - design mockup](screenshots/mockups/tableau_mock_story_point_6_risk_value.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
 ## KPIs
 
 | KPI | Definition | Formula |
@@ -206,7 +252,7 @@ customer-360-analytics/
 │   └── churn_model.py         logistic-regression churn model + scoring
 ├── powerbi/measures.dax       DAX measures
 ├── tableau/calculated_fields.md  calculated fields, LOD expressions, parameters
-├── screenshots/README.md      screenshots to capture + wireframes
+├── screenshots/README.md      screenshots to capture + wireframes; mockups/ = rendered design mockups
 ├── LICENSE
 └── .gitignore
 ```
