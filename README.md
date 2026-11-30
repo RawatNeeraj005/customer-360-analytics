@@ -258,4 +258,4 @@ customer-360-analytics/
 ```
 
 Related: [Financial & Operational Performance Analytics](https://github.com/RawatNeeraj005/financial-performance-analytics) -
-[Portfolio site](https://rawatneeraj005.github.io/portfolio-website/)
+[Portfolio site](https://rawatneeraj005.github.io/)
