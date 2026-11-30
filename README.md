@@ -5,7 +5,7 @@
 > Python file runs without a Kaggle login. All numbers shown in this repo come from that synthetic
 > sample and are labelled as such. They are not findings about real customers.
 
-Author: [YOUR NAME] - Senior Analytics Engineer / BI Developer - [LINKEDIN_URL] - [EMAIL]
+Author: Neeraj Rawat - Senior Analytics Engineer / BI Developer - [LINKEDIN_URL] - [EMAIL]
 
 ---
 
