@@ -1,0 +1,114 @@
+// =============================================================================
+// Customer 360 - Power BI measures
+// Model: FactCustomer (fact_customer_snapshot + CLV + model scores merged in Power Query)
+//        DimCustomer (incl. risk_segment, value_tier, model_risk_band, risk_decile)
+//        DimContract, DimPaymentMethod, DimInternetService, DimTenureBand
+// Definitions match sql/04_kpi_views.sql - see DataModel.md.
+// Not executed in this repo (no Power BI engine available); logic validated against SQL outputs.
+// =============================================================================
+
+// ---------- Display folder: Base ----------
+Customers =
+COUNTROWS ( FactCustomer )            // grain = one row per customer
+
+Active Customers =
+CALCULATE ( [Customers], FactCustomer[is_active] = 1 )
+
+Churned Customers =
+CALCULATE ( [Customers], FactCustomer[is_churned] = 1 )
+
+// ---------- Display folder: Retention ----------
+Churn Rate =
+DIVIDE ( [Churned Customers], [Customers] )
+
+Retention Rate =
+IF ( NOT ISBLANK ( [Customers] ), 1 - [Churn Rate] )   // blank, not 100%, when nothing is in scope
+
+Churn Rate (All Customers) =
+CALCULATE ( [Churn Rate], REMOVEFILTERS () )
+
+Churn Rate vs Overall (pp) =
+[Churn Rate] - [Churn Rate (All Customers)]            // positive = segment churns more than average
+
+Share of Churners =
+DIVIDE (
+    [Churned Customers],
+    CALCULATE ( [Churned Customers], REMOVEFILTERS ( DimTenureBand ) )
+)                                                       // where in the lifecycle churn happens
+
+Avg Tenure (Months) =
+AVERAGE ( FactCustomer[tenure_months] )
+
+// ---------- Display folder: Revenue ----------
+MRR Active =
+CALCULATE ( SUM ( FactCustomer[monthly_charges] ), FactCustomer[is_active] = 1 )
+
+ARR Active =
+[MRR Active] * 12
+
+ARPU =
+DIVIDE ( [MRR Active], [Active Customers] )
+
+MRR Lost to Churn =
+CALCULATE ( SUM ( FactCustomer[monthly_charges] ), FactCustomer[is_churned] = 1 )
+
+Revenue Churn Rate =
+DIVIDE ( [MRR Lost to Churn], [MRR Lost to Churn] + [MRR Active] )
+
+Avg CLV Active =
+CALCULATE ( AVERAGE ( FactCustomer[clv_predicted] ), FactCustomer[is_active] = 1 )
+
+Total CLV Active =
+CALCULATE ( SUM ( FactCustomer[clv_predicted] ), FactCustomer[is_active] = 1 )
+
+Historic CLV =
+SUM ( FactCustomer[clv_historic] )
+
+// ---------- Display folder: Risk ----------
+Revenue at Risk (Rule) =
+CALCULATE ( [ARR Active], DimCustomer[risk_segment] = "High" )
+
+Revenue at Risk (Expected) =
+CALCULATE (
+    SUM ( FactCustomer[expected_annual_revenue_at_risk] ),
+    FactCustomer[is_active] = 1
+)                                                       // probability-weighted, from python/churn_model.py
+
+Revenue at Risk % =
+DIVIDE ( [Revenue at Risk (Expected)], [ARR Active] )
+
+High Risk Active Customers =
+CALCULATE ( [Active Customers], DimCustomer[risk_segment] = "High" )
+
+Avg Churn Probability =
+CALCULATE ( AVERAGE ( FactCustomer[churn_probability] ), FactCustomer[is_active] = 1 )
+
+// Rank active customers by expected revenue at risk (for the "call list" table, Top N filter)
+Customer Risk Rank =
+IF (
+    HASONEVALUE ( DimCustomer[customer_id] ) && [Active Customers] = 1,
+    RANKX (
+        CALCULATETABLE ( VALUES ( DimCustomer[customer_id] ), FactCustomer[is_active] = 1, ALLSELECTED ( DimCustomer ) ),
+        [Revenue at Risk (Expected)],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+// Back-test: observed churn inside each rule segment (should be High > Medium > Low)
+Observed Churn Rate in Segment =
+CALCULATE ( [Churn Rate], ALLEXCEPT ( DimCustomer, DimCustomer[risk_segment] ) )
+
+// ---------- Display folder: Scenario (what-if parameter 'Save Rate' 0%-50%, step 5%) ----------
+// Create with Modeling > New parameter > Numeric range; Power BI generates 'Save Rate'[Save Rate Value].
+Revenue Retained (Scenario) =
+[Revenue at Risk (Expected)] * SELECTEDVALUE ( 'Save Rate'[Save Rate Value], 0 )
+
+Projected ARR After Churn (Scenario) =
+[ARR Active] - [Revenue at Risk (Expected)] + [Revenue Retained (Scenario)]
+
+// ---------- Formatting helpers ----------
+KPI Subtitle - Churn =
+"Churn " & FORMAT ( [Churn Rate], "0.0%" ) & "  |  "
+    & FORMAT ( [Churn Rate vs Overall (pp)] * 100, "+0.0;-0.0" ) & " pp vs all customers"

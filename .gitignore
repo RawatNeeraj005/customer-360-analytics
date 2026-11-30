@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Generated outputs (rebuild with sql/run_all.py and python/*.py)
+data/output/
+
+# Full Kaggle downloads - do not commit (licence + size)
+data/raw/
+*.zip
+
+# BI / OS artefacts
+*.pbix.bak
+.pbi/localSettings.json
+.pbi/cache.abf
+*.twbr
+.DS_Store
+Thumbs.db
