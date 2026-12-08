@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 02_dimensional_model.sql
--- Silver -> Gold: star schema for BI (Power BI / Tableau read these tables).
+-- Silver -> Gold: star schema for BI (Power BI reads these tables).
 --
 --   dim_customer ─┐
 --   dim_contract ─┤

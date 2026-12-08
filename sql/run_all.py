@@ -7,7 +7,7 @@ Standard library only (sqlite3 + csv), so it runs on any Python 3.10+.
 
 Outputs
     data/output/customer360.db          SQLite database with staging, star schema and views
-    data/output/gold/*.csv              Star-schema tables for Power BI / Tableau import
+    data/output/gold/*.csv              Star-schema tables for Power BI import
 Exit code 1 if any 'error'-severity data-quality check fails.
 """
 from __future__ import annotations

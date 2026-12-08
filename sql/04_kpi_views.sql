@@ -1,9 +1,8 @@
 -- =============================================================================
 -- 04_kpi_views.sql
--- Semantic / reporting views. BI tools may read these directly (Tableau extract,
--- Power BI import) or re-implement the same logic as measures (see DataModel.md).
+-- Semantic / reporting views. Power BI may read these directly (import) or re-implement the same logic as measures (see DataModel.md).
 --
--- KPI definitions (single source of truth, mirrored in README + DAX + Tableau calcs):
+-- KPI definitions (single source of truth, mirrored in README + DAX):
 --   Churn Rate          = churned customers / all customers in scope
 --   Retention Rate      = 1 - Churn Rate                     (snapshot retention)
 --   ARPU                = AVG(monthly_charges) of ACTIVE customers
@@ -88,7 +87,7 @@ FROM fact_customer_snapshot f
 JOIN seg_customer s ON s.customer_key = f.customer_key
 GROUP BY s.risk_segment;
 
--- ---------- Driver table for Tableau / Power BI "what drives churn" visuals ---------
+-- ---------- Driver table for Power BI "what drives churn" visuals ---------
 DROP VIEW IF EXISTS vw_churn_drivers;
 CREATE VIEW vw_churn_drivers AS
 SELECT 'Payment method' AS driver, dp.payment_method AS driver_value,
