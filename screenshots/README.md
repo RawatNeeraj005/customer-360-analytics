@@ -1,6 +1,6 @@
 # Screenshots
 
-Power BI and Tableau cannot be rendered in this repository, so no screenshots are committed yet.
+Power BI cannot be rendered in this repository, so no screenshots are committed yet.
 After building the dashboards (see [../DashboardLayout.md](../DashboardLayout.md)), capture the files below
 at 1280 x 720 (or 1920 x 1080), PNG, light theme, with the synthetic sample or the full dataset - and
 state which in the caption.
@@ -12,10 +12,6 @@ state which in the caption.
 | `pbi_03_revenue_clv_scenario.png` | Page 3 with Save Rate slider at 20% |
 | `pbi_04_customer_detail.png` | Drill-through page for one High-risk customer |
 | `pbi_model_view.png` | Model view showing the star schema |
-| `tableau_d1_health.png` | Tableau D1 Health dashboard |
-| `tableau_d3_risk_value.png` | D3 with the Pareto table calc visible |
-| `tableau_story_point_2.png` | Story point 2 (contract) |
-| `tableau_story_point_6.png` | Story point 6 (risk x value) |
 | `python_churn_by_contract.png` | Copy of `data/output/figures/churn_by_contract.png` |
 | `python_churn_by_tenure.png` | Copy of `data/output/figures/churn_by_tenure.png` |
 
@@ -24,7 +20,7 @@ the ones you want to show into this folder.
 
 ## Dashboard mockups (rendered design mockups, not screenshots)
 
-These PNGs are design mockups, not Power BI and Tableau screenshots. They follow the page layouts in the dashboard design doc and every number on them is computed from the synthetic sample by `screenshots/mockups/generate_mockups.py`, which runs the SQL layer in `sql/01..05` (run in an in-memory SQLite database) plus the scores written by `python/churn_model.py`. The canvas is deliberately neutral (no product UI, logos or fonts) and each image carries a "Design mockup - synthetic sample data" footer. Charts follow a shared standard: one value axis per chart, so dual-axis visuals in the design doc are drawn as stacked single-axis panels, and pie tiles as segmented bars. The real screenshots listed above are still to be captured; the mockups do not replace them.
+These PNGs are design mockups, not Power BI screenshots. They follow the page layouts in the dashboard design doc and every number on them is computed from the synthetic sample by `screenshots/mockups/generate_mockups.py`, which runs the SQL layer in `sql/01..05` (run in an in-memory SQLite database) plus the scores written by `python/churn_model.py`. The canvas is deliberately neutral (no product UI, logos or fonts) and each image carries a "Design mockup - synthetic sample data" footer. Charts follow a shared standard: one value axis per chart, so dual-axis visuals in the design doc are drawn as stacked single-axis panels, and pie tiles as segmented bars. The real screenshots listed above are still to be captured; the mockups do not replace them.
 
 ```bash
 pip install -r python/requirements.txt matplotlib
@@ -36,37 +32,19 @@ python screenshots/mockups/generate_mockups.py   # writes screenshots/mockups/*.
 
 ![Power BI page 1 - Executive Overview - design mockup](mockups/pbi_mock_01_executive_overview.png)
 
-*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI.*
 
 **Power BI page 2 - Risk & Retention Targeting**
 
 ![Power BI page 2 - Risk & Retention Targeting - design mockup](mockups/pbi_mock_02_risk_targeting.png)
 
-*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI.*
 
 **Power BI page 3 - Revenue & Lifetime Value (Save Rate 20%)**
 
 ![Power BI page 3 - Revenue & Lifetime Value (Save Rate 20%) - design mockup](mockups/pbi_mock_03_revenue_clv_scenario.png)
 
-*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
-
-**Tableau Story point 2 - contract**
-
-![Tableau Story point 2 - contract - design mockup](mockups/tableau_mock_story_point_2_contract.png)
-
-*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
-
-**Tableau Story point 5 - risk back-test**
-
-![Tableau Story point 5 - risk back-test - design mockup](mockups/tableau_mock_story_point_5_risk_backtest.png)
-
-*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
-
-**Tableau Story point 6 - risk x value**
-
-![Tableau Story point 6 - risk x value - design mockup](mockups/tableau_mock_story_point_6_risk_value.png)
-
-*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI.*
 
 ## Wireframe - Power BI Executive Overview
 
@@ -83,15 +61,15 @@ python screenshots/mockups/generate_mockups.py   # writes screenshots/mockups/*.
 +-----------+--------------------------+-------------------------------+
 ```
 
-## Wireframe - Tableau D3 Risk & Value
+## Wireframe - Power BI Risk & Retention Targeting
 
 ```
 +---------------------------------------------------------------+
 |            Bronze   Silver   Gold   Platinum                  |
-| High        [ ]      [ ]     [##]    [###]    <- highlight    |
-| Medium      [ ]      [ ]     [#]     [#]                       |
-| Low         [ ]      [ ]     [ ]     [ ]                       |
+| High        [ ]      [ ]     [##]    [###]    <- cond. format |
+| Medium      [ ]      [ ]     [#]     [#]                      |
+| Low         [ ]      [ ]     [ ]     [ ]                      |
 +-------------------------------+-------------------------------+
-| Pareto: cumulative % at risk  | Top N call list (filter action)|
+| Top 25 call list (Top N)      | Segment back-test (bar)       |
 +-------------------------------+-------------------------------+
 ```
