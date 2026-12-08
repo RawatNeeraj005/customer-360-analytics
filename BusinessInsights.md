@@ -39,7 +39,7 @@ Notes on the sample numbers:
 - If Revenue at Risk is not concentrated (H8 fails), switch from a targeted call list to a broad
   lifecycle programme.
 
-## Experiment design (for the pilot proposed in the Story)
+## Experiment design (for the save pilot proposed in ExecutiveSummary.md)
 
 - Population: active High-risk customers.
 - Randomise into treatment (save offer) and holdout (no contact), stratified by contract and value tier.

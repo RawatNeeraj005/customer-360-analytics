@@ -1,6 +1,6 @@
 # Data Model
 
-Star schema shared by Power BI and Tableau. Built by `sql/02_dimensional_model.sql` and
+Star schema consumed by the Power BI model. Built by `sql/02_dimensional_model.sql` and
 `sql/03_segmentation_clv.sql`; exported to `data/output/gold/` by `sql/run_all.py`.
 
 ## Grain and scope
@@ -63,16 +63,16 @@ by `tenure_band_key`; risk segment by a 1/2/3 sort column (add in Power Query).
 
 ## KPI logic (single source of truth)
 
-| KPI | SQL (where) | DAX measure | Tableau field |
-|---|---|---|---|
-| Churn Rate | `vw_kpi_overview.churn_rate` | `[Churn Rate]` | `Churn Rate` |
-| Retention Rate | `vw_kpi_overview.retention_rate` | `[Retention Rate]` | `Retention Rate` |
-| ARPU | `vw_kpi_overview.arpu_active` | `[ARPU]` | `ARPU` |
-| MRR | `vw_kpi_overview.mrr_active` | `[MRR Active]` | `MRR Active` |
-| CLV (predicted, avg active) | `vw_kpi_overview.avg_clv_active` | `[Avg CLV Active]` | `Avg CLV Active` |
-| Revenue at Risk (rule) | `vw_kpi_overview.revenue_at_risk_annual` | `[Revenue at Risk (Rule)]` | `Revenue at Risk (Rule)` |
-| Revenue at Risk (expected) | `churn_scores.expected_annual_revenue_at_risk` | `[Revenue at Risk (Expected)]` | `Revenue at Risk (Expected)` |
-| Risk Segment | `seg_customer.risk_segment` | DimCustomer[risk_segment] | `Risk Segment` (calc) |
+| KPI | SQL (where) | DAX measure |
+|---|---|---|
+| Churn Rate | `vw_kpi_overview.churn_rate` | `[Churn Rate]` |
+| Retention Rate | `vw_kpi_overview.retention_rate` | `[Retention Rate]` |
+| ARPU | `vw_kpi_overview.arpu_active` | `[ARPU]` |
+| MRR | `vw_kpi_overview.mrr_active` | `[MRR Active]` |
+| CLV (predicted, avg active) | `vw_kpi_overview.avg_clv_active` | `[Avg CLV Active]` |
+| Revenue at Risk (rule) | `vw_kpi_overview.revenue_at_risk_annual` | `[Revenue at Risk (Rule)]` |
+| Revenue at Risk (expected) | `churn_scores.expected_annual_revenue_at_risk` | `[Revenue at Risk (Expected)]` |
+| Risk Segment | `seg_customer.risk_segment` | DimCustomer[risk_segment] |
 
 ### CLV method
 

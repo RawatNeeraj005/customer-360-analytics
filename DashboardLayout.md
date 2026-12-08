@@ -1,11 +1,11 @@
 # Dashboard Layout
 
-Two tools, one design system, same KPIs. Power BI is the operational report (daily use by the
-retention team); Tableau carries the analytical Story for leadership. Wireframes are ASCII because
+One Power BI report, one design system, KPIs defined once in [DataModel.md](DataModel.md). The report is the
+operational tool for the retention team and the overview page doubles as the leadership view. Wireframes are ASCII because
 the dashboards cannot be rendered in this repo; capture real screenshots per
 [screenshots/README.md](screenshots/README.md).
 
-## Design rules (both tools)
+## Design rules
 
 - 16:9 canvas, 1280 x 720. Top row = KPI cards, left-to-right in the order a reader asks questions:
   size -> health -> money -> risk.
@@ -78,24 +78,8 @@ model probability, top drivers that apply to this customer (from rule components
 ### Tooltip page
 Report-page tooltip on any contract/segment visual: customers, churn rate, ARPU, revenue at risk.
 
-## Tableau dashboards
-
-| Dashboard | Purpose | Main sheets |
-|---|---|---|
-| D1 Health | Base size, churn, retention, ARPU, MRR | KPI BANs, churn by contract bar, tenure retention line |
-| D2 Drivers | Why customers leave | Driver diverging bar (Churn Rate vs Overall), contract x internet heatmap, add-on count vs churn |
-| D3 Risk & Value | Who to save first | Risk x Value highlight table, Pareto of revenue at risk (table calc), Top N call list |
-| D4 Scenario | What a save programme could be worth | `p.Save Rate` slider, Revenue Retained, Projected ARR |
-
-Dashboard actions: filter action from D3 highlight table to the call list; highlight action on Risk
-Segment across sheets; parameter action to set `p.High Risk Min` from a clicked bar.
-
-The Story built from these dashboards is in [TableauStory.md](TableauStory.md).
-
 ## Performance and governance notes
 
 - Power BI: measures only (no calculated columns for KPIs); integer keys; hide keys; star schema keeps
   every visual to a single fact scan.
-- Tableau: extract with only the columns used; FIXED LODs are computed once per extract refresh when
-  materialised; avoid row-level `IIF` on strings in large extracts by using the 0/1 flags from gold.
-- Both: KPI definitions live in DataModel.md; changes go through the SQL layer first, then both tools.
+- KPI definitions live in DataModel.md; changes go through the SQL layer first, then the DAX measures.

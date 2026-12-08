@@ -9,13 +9,13 @@ Where to spend a limited retention budget so that the most recurring revenue is 
 
 ## What was built
 - **One set of KPI definitions** - churn, retention, ARPU, MRR, Customer Lifetime Value, Revenue at
-  Risk - implemented identically in SQL, Power BI, Tableau and Python.
+  Risk - implemented identically in SQL, Power BI and Python.
 - **A SQL analytics layer** (bronze -> silver -> gold star schema) with a data-quality gate that stops
   a bad file from reaching dashboards.
 - **Two risk views:** an explainable 7-factor rule score anyone can audit, and a logistic-regression
   model as challenger, both producing High / Medium / Low segments.
-- **Dashboards:** a Power BI operational report (overview, targeting, revenue, customer drill-through)
-  and a 7-point Tableau Story for leadership.
+- **Dashboards:** a Power BI report (overview, targeting, revenue, customer drill-through); the
+  overview page is the leadership view.
 
 ## What the sample run demonstrates (synthetic data)
 | Check | Result on sample |
